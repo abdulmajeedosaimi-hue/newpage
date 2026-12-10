@@ -134,11 +134,7 @@
               </button>
 
               <!-- Floating Allow / Mute Popover -->
-              <div
-                class="popover-menu is-open"
-                id="notificationPopover"
-                role="menu"
-              >
+              <div class="popover-menu" id="notificationPopover" role="menu">
                 <button
                   type="button"
                   class="popover-option is-selected"
@@ -149,7 +145,7 @@
                 </button>
                 <button
                   type="button"
-                  class="popover-option"
+                  class="popover-mute is-mute"
                   data-notify="Mute"
                   role="menuitem"
                 >
@@ -214,37 +210,41 @@
           <hr class="divider" />
 
           <div class="setting-row">
-            <label class="setting-label" for="themeSelect">Theme</label>
+            <p class="setting-label" for="themeSelect">Theme</p>
             <div class="select-wrap">
-              <select class="inline-select" id="themeSelect">
-                <option value="light" selected>Light</option>
-                <option value="dark">Dark</option>
-              </select>
-              <svg
-                class="select-chevron"
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
+              <div class="popover-menu-theme">
+                <button class="btn-light is-selected">Light</button>
+                <button class="btn-dark">Dark</button>
+              </div>
+              <button class="theme-btn">
+                <span> Light</span>
+                <svg
+                  class="select-chevron"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
             </div>
           </div>
 
           <div class="setting-row">
-            <label class="setting-label" for="languageSelect">Language</label>
-            <div class="select-wrap">
-              <select class="inline-select" id="languageSelect">
-                <option value="eng" selected>Eng</option>
-                <option value="esp">Esp</option>
-                <option value="fra">Fra</option>
-              </select>
+            <p class="setting-label" for="themeSelect">Language</p>
+            <div class="popover-menu-lang is-open">
+              <button class="btn-eng is-selected">Eng</button>
+              <button class="btn-esp">Esp</button>
+              <button class="btn-fra">Fra</button>
+            </div>
+            <button class="lang-btn">
+              <span> Eng</span>
               <svg
                 class="select-chevron"
                 width="14"
@@ -259,7 +259,7 @@
               >
                 <polyline points="6 9 12 15 18 9" />
               </svg>
-            </div>
+            </button>
           </div>
         </section>
       </div>
@@ -395,90 +395,6 @@
       </section>
     </main>
 
-    <script>
-      // Notification popover toggle
-      const notificationToggle = document.getElementById("notificationToggle");
-      const notificationPopover = document.getElementById(
-        "notificationPopover",
-      );
-      const notificationValue = document.getElementById("notificationValue");
-
-      notificationToggle.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const isOpen = notificationPopover.classList.toggle("is-open");
-        notificationToggle.setAttribute("aria-expanded", String(isOpen));
-      });
-
-      notificationPopover
-        .querySelectorAll(".popover-option")
-        .forEach((option) => {
-          option.addEventListener("click", () => {
-            notificationPopover
-              .querySelectorAll(".popover-option")
-              .forEach((el) => {
-                el.classList.remove("is-selected");
-              });
-            option.classList.add("is-selected");
-            notificationValue.textContent = option.dataset.notify;
-            notificationPopover.classList.remove("is-open");
-            notificationToggle.setAttribute("aria-expanded", "false");
-          });
-        });
-
-      document.addEventListener("click", (e) => {
-        if (
-          !notificationPopover.contains(e.target) &&
-          e.target !== notificationToggle
-        ) {
-          notificationPopover.classList.remove("is-open");
-          notificationToggle.setAttribute("aria-expanded", "false");
-        }
-      });
-
-      // Theme switcher
-      const themeSelect = document.getElementById("themeSelect");
-      themeSelect.addEventListener("change", (e) => {
-        document.documentElement.setAttribute("data-theme", e.target.value);
-      });
-
-      // Avatar upload preview
-      const avatarEditBtn = document.getElementById("avatarEditBtn");
-      const avatarInput = document.getElementById("avatarInput");
-      const formAvatar = document.getElementById("formAvatar");
-      const menuAvatar = document.getElementById("menuAvatar");
-
-      avatarEditBtn.addEventListener("click", () => avatarInput.click());
-      avatarInput.addEventListener("change", (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          formAvatar.src = reader.result;
-          menuAvatar.src = reader.result;
-        };
-        reader.readAsDataURL(file);
-      });
-
-      // Save form & sync display headers
-      const profileForm = document.getElementById("profileForm");
-      const saveStatus = document.getElementById("saveStatus");
-
-      profileForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const nameVal =
-          document.getElementById("nameInput").value.trim() || "Your name";
-        const emailVal =
-          document.getElementById("emailInput").value.trim() ||
-          "yourname@gmail.com";
-
-        document.getElementById("menuName").textContent = nameVal;
-        document.getElementById("formHeaderName").textContent = nameVal;
-        document.getElementById("menuEmail").textContent = emailVal;
-        document.getElementById("formHeaderEmail").textContent = emailVal;
-
-        saveStatus.classList.add("is-visible");
-        setTimeout(() => saveStatus.classList.remove("is-visible"), 2200);
-      });
-    </script>
+    <script defer src="script.js"></script>
   </body>
 </html>

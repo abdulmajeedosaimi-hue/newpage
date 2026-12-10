@@ -58,7 +58,20 @@ body {
   justify-content: center;
   padding: 40px 24px;
 }
-
+body.dark {
+  --bg-canvas: linear-gradient(135deg, #063b4a 0%, #042833 100%);
+  --surface: #181c22;
+  --surface-hover: #222831;
+  --surface-popover: #1f242c;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border-subtle: #282f3a;
+  --shadow-card: 0 16px 36px rgba(0, 0, 0, 0.36);
+  --shadow-popover: 0 12px 28px rgba(0, 0, 0, 0.45);
+  /* background: black;
+  color: white; */
+}
 /* Main Layout */
 .workspace {
   width: 100%;
@@ -193,7 +206,60 @@ body {
 .menu-item {
   position: relative;
 }
-
+.popover-menu-theme.is-open + .theme-btn .select-chevron {
+  transform: rotate(180deg);
+}
+.popover-menu-lang.is-open,
+.popover-menu-theme.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.popover-menu-lang,
+.popover-menu-theme {
+  position: absolute;
+  top: calc(100% + 0px);
+  right: -12px;
+  width: 96px;
+  background: var(--surface-popover);
+  border-radius: 10px;
+  box-shadow: var(--shadow-popover);
+  padding: 8px 6px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition:
+    opacity var(--transition),
+    transform var(--transition),
+    visibility var(--transition);
+}
+.btn-esp,
+.btn-fra,
+.btn-eng,
+.btn-dark,
+.btn-light {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 12px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+  text-align: left;
+}
 .menu-btn {
   width: 100%;
   display: flex;
@@ -244,9 +310,11 @@ body {
 }
 
 /* Floating Notification Popover */
-.popover-menu {
+.popover-menu-lang,
+.popover-menu,
+.popover-menu-theme {
   position: absolute;
-  top: calc(100% - 4px);
+  top: calc(100% -0px);
   right: -12px;
   width: 96px;
   background: var(--surface-popover);
@@ -265,13 +333,42 @@ body {
     transform var(--transition),
     visibility var(--transition);
 }
-
-.popover-menu.is-open {
+.popover-menu-lang.is-open,
+.popover-menu.is-open,
+.popover-menu-theme.is-open {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
 }
+.popover-mute,
+.btn-light,
+.btn-dark {
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+.popover-mute:hover,
+.btn-light:hover,
+.btn-dark:hover {
+  background: var(--surface-hover);
+}
 
+.popover-mute.is-selected,
+.btn-light.is-selected,
+.btn-dark.is-selected {
+  font-weight: 500;
+  color: var(--accent-blue);
+}
 .popover-option {
   width: 100%;
   padding: 8px 12px;
@@ -338,8 +435,20 @@ body {
 .settings-card .divider {
   margin: 14px 0 6px;
 }
+.lang-btn,
+.theme-btn {
+  display: flex;
+  align-items: center;
 
+  background: transparent;
+  /* width: 20px;
+  height: 20px; */
+  border: none;
+  outline: none;
+  cursor: pointer;
+}
 .setting-row {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -372,20 +481,28 @@ body {
     background-color var(--transition),
     color var(--transition);
 }
-
+.lang-btn span,
+.theme-btn span {
+  color: var(--text-secondary);
+}
 .inline-select:hover,
 .inline-select:focus {
   background: var(--surface-hover);
   color: var(--text-primary);
   outline: none;
 }
+.lang-btn .select-chevron,
+.theme-btn .select-chevron {
+  margin-left: 15px;
+  color: var(--text-secondary);
+}
 
-.select-chevron {
+/* .select-chevron {
   position: absolute;
   right: 4px;
   pointer-events: none;
   color: var(--text-secondary);
-}
+} */
 
 /* Right Card: Edit Profile Form */
 .profile-form-card {
