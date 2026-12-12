@@ -29,7 +29,9 @@ for (let i = 0; i < storeA.length; i++) {
   const productNumber = i + 1;
 
   if (storeA[i] < storeB[i]) {
-    console.log(`Product ${productNumber}: Store A is cheaper.`);
+    console.log(
+      `Product ${productNumber}: Store A${storeA[i]} is cheaper then ${storeB[i]}.`,
+    );
   } else if (storeB[i] < storeA[i]) {
     console.log(`Product ${productNumber}: Store B is cheaper.`);
   } else {
@@ -56,6 +58,38 @@ for (let i = 0; i < warehouseA.length; i++) {
 }
 
 console.log("\nOut of stock products: " + outOfStock);
+
+const prices = [50, 150, 80, 200, 120];
+
+function checkPrices(prices) {
+  for (let i = 0; i < prices.length; i++) {
+    console.log(`loop number ${i}`);
+    if (prices[i] >= 100) {
+      console.log(`Price: ${prices[i]} - Expensive product`);
+    } else {
+      console.log(`Price: ${prices[i]} - Affordable product`);
+    }
+  }
+}
+
+checkPrices(prices);
+
+// FOR ... OF LOOP
+
+function checkPrices(prices) {
+  for (const price of prices) {
+    let i = 0;
+    i++;
+    console.log(`loop number ${i}`);
+    if (price >= 100) {
+      console.log(`Price: ${price} - Expensive product`);
+    } else {
+      console.log(`Price: ${price} - Affordable product`);
+    }
+  }
+}
+
+checkPrices(prices);
 // const popoverAllow = document.querySelector(".popover-option");
 // const popoverMute = document.querySelector(".popover-mute");
 // const notificationValue = document.querySelector("#notificationValue");
