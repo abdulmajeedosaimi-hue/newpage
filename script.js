@@ -1,95 +1,201 @@
-const ratings = [9, 5, 8, 3, 10, 6, 4];
-let recommendedMovies = 0;
+const movies = ["The Lion King", "Avatar", "Frozen", "Interstellar", "Shrek"];
 
-for (let i = 0; i < ratings.length; i++) {
-  if (ratings[i] >= 7) {
-    console.log("Recommended movie!");
-    recommendedMovies++;
-  } else {
-    console.log("Not recommended.");
-  }
-}
-console.log(`Total recommended movies : ${recommendedMovies}`);
-console.log("\nRecommended movies: " + recommendedMovies);
-
-const electronics = ["Laptop", "Phone", "Tablet", "Monitor"];
-const groceries = ["Milk", "Bread", "Eggs", "Cheese"];
-
-for (let i = 0; i < electronics.length; i++) {
-  if (i === 0 || i === 2) {
-    console.log(electronics[i]);
-  } else {
-    console.log(groceries[i]);
-  }
-}
-const storeA = [120, 250, 180, 300, 150];
-const storeB = [100, 270, 180, 280, 170];
-
-for (let i = 0; i < storeA.length; i++) {
-  const productNumber = i + 1;
-
-  if (storeA[i] < storeB[i]) {
-    console.log(
-      `Product ${productNumber}: Store A${storeA[i]} is cheaper then ${storeB[i]}.`,
-    );
-  } else if (storeB[i] < storeA[i]) {
-    console.log(`Product ${productNumber}: Store B is cheaper.`);
-  } else {
-    console.log(`Product ${productNumber}: Both stores have the same price.`);
-  }
-}
-const warehouseA = [15, 0, 8, 20, 5, 0];
-const warehouseB = [10, 12, 0, 20, 0, 7];
-let outOfStock = 0;
-
-for (let i = 0; i < warehouseA.length; i++) {
-  const productNumber = i + 1;
-
-  if (warehouseA[i] === 0 && warehouseB[i] === 0) {
-    console.log(`Product ${productNumber} is out of stock!`);
-    outOfStock++;
-  } else if (warehouseA[i] > warehouseB[i]) {
-    console.log(`Product ${productNumber}: Warehouse A has more stock.`);
-  } else if (warehouseB[i] > warehouseA[i]) {
-    console.log(`Product ${productNumber}: Warehouse B has more stock.`);
-  } else {
-    console.log(`Product ${productNumber}: Equal stock.`);
-  }
+for (const movie of movies) {
+  console.log(movie);
 }
 
-console.log("\nOut of stock products: " + outOfStock);
+console.log("");
 
-const prices = [50, 150, 80, 200, 120];
+for (let i = 0; i < movies.length; i++) {
+  console.log(`Movie ${i + 1}: ${movies[i]}`);
+}
 
-function checkPrices(prices) {
-  for (let i = 0; i < prices.length; i++) {
-    console.log(`loop number ${i}`);
-    if (prices[i] >= 100) {
-      console.log(`Price: ${prices[i]} - Expensive product`);
-    } else {
-      console.log(`Price: ${prices[i]} - Affordable product`);
+const ratings = [5, 2, 4, 1, 5, 3, 2, 4, 5];
+
+function analyzeRatings() {
+  let fiveStarCount = 0;
+
+  for (const rating of ratings) {
+    if (rating < 3) {
+      continue;
+    }
+
+    console.log(`Rating: ${rating}`);
+
+    if (rating === 5) {
+      fiveStarCount++;
     }
   }
+
+  console.log("");
+  console.log(`Number of 5-star ratings: ${fiveStarCount}`);
 }
 
-checkPrices(prices);
+analyzeRatings();
 
-// FOR ... OF LOOP
+const availableMovies = [
+  "Inception",
+  "Titanic",
+  "Interstellar",
+  "Joker",
+  "Gladiator",
+];
 
-function checkPrices(prices) {
-  for (const price of prices) {
-    let i = 0;
-    i++;
-    console.log(`loop number ${i}`);
-    if (price >= 100) {
-      console.log(`Price: ${price} - Expensive product`);
-    } else {
-      console.log(`Price: ${price} - Affordable product`);
+let movieToFind = "Joker";
+
+function findMovie() {
+  let message = "Movie not found!";
+
+  for (const movie of availableMovies) {
+    if (movie === movieToFind) {
+      message = "Movie found!";
+      break;
     }
+  }
+
+  console.log(message);
+}
+
+findMovie();
+
+movieToFind = "Avatar";
+findMovie();
+
+const buttons = document.querySelectorAll("button");
+
+for (const button of buttons) {
+  button.addEventListener("click", function () {
+    console.log(`${button.textContent} selected!`);
+  });
+}
+
+let password = "hello@2026";
+const forbiddenCharacters = ["@", "#", "!"];
+
+function checkPassword() {
+  let isValid = true;
+
+  for (const char of password) {
+    for (const forbidden of forbiddenCharacters) {
+      if (char === forbidden) {
+        isValid = false;
+        break;
+      }
+    }
+
+    if (!isValid) {
+      break;
+    }
+  }
+
+  if (isValid) {
+    console.log("Password is valid!");
+  } else {
+    console.log("Password contains forbidden characters!");
   }
 }
 
-checkPrices(prices);
+checkPassword();
+
+const testPasswords = ["hello2026", "my#password", "javascript123", "welcome!"];
+
+for (const testPass of testPasswords) {
+  password = testPass;
+  checkPassword();
+}
+
+// const ratings = [9, 5, 8, 3, 10, 6, 4];
+// let recommendedMovies = 0;
+
+// for (let i = 0; i < ratings.length; i++) {
+//   if (ratings[i] >= 7) {
+//     console.log("Recommended movie!");
+//     recommendedMovies++;
+//   } else {
+//     console.log("Not recommended.");
+//   }
+// }
+// console.log(`Total recommended movies : ${recommendedMovies}`);
+// console.log("\nRecommended movies: " + recommendedMovies);
+
+// const electronics = ["Laptop", "Phone", "Tablet", "Monitor"];
+// const groceries = ["Milk", "Bread", "Eggs", "Cheese"];
+
+// for (let i = 0; i < electronics.length; i++) {
+//   if (i === 0 || i === 2) {
+//     console.log(electronics[i]);
+//   } else {
+//     console.log(groceries[i]);
+//   }
+// }
+// const storeA = [120, 250, 180, 300, 150];
+// const storeB = [100, 270, 180, 280, 170];
+
+// for (let i = 0; i < storeA.length; i++) {
+//   const productNumber = i + 1;
+
+//   if (storeA[i] < storeB[i]) {
+//     console.log(
+//       `Product ${productNumber}: Store A${storeA[i]} is cheaper then ${storeB[i]}.`,
+//     );
+//   } else if (storeB[i] < storeA[i]) {
+//     console.log(`Product ${productNumber}: Store B is cheaper.`);
+//   } else {
+//     console.log(`Product ${productNumber}: Both stores have the same price.`);
+//   }
+// }
+// const warehouseA = [15, 0, 8, 20, 5, 0];
+// const warehouseB = [10, 12, 0, 20, 0, 7];
+// let outOfStock = 0;
+
+// for (let i = 0; i < warehouseA.length; i++) {
+//   const productNumber = i + 1;
+
+//   if (warehouseA[i] === 0 && warehouseB[i] === 0) {
+//     console.log(`Product ${productNumber} is out of stock!`);
+//     outOfStock++;
+//   } else if (warehouseA[i] > warehouseB[i]) {
+//     console.log(`Product ${productNumber}: Warehouse A has more stock.`);
+//   } else if (warehouseB[i] > warehouseA[i]) {
+//     console.log(`Product ${productNumber}: Warehouse B has more stock.`);
+//   } else {
+//     console.log(`Product ${productNumber}: Equal stock.`);
+//   }
+// }
+
+// console.log("\nOut of stock products: " + outOfStock);
+
+// const prices = [50, 150, 80, 200, 120];
+
+// function checkPrices(prices) {
+//   for (let i = 0; i < prices.length; i++) {
+//     console.log(`loop number ${i}`);
+//     if (prices[i] >= 100) {
+//       console.log(`Price: ${prices[i]} - Expensive product`);
+//     } else {
+//       console.log(`Price: ${prices[i]} - Affordable product`);
+//     }
+//   }
+// }
+
+// checkPrices(prices);
+
+// // FOR ... OF LOOP
+
+// function checkPrices(prices) {
+//   for (const price of prices) {
+//     let i = 0;
+//     i++;
+//     console.log(`loop number ${i}`);
+//     if (price >= 100) {
+//       console.log(`Price: ${price} - Expensive product`);
+//     } else {
+//       console.log(`Price: ${price} - Affordable product`);
+//     }
+//   }
+// }
+
+// checkPrices(prices);
 // const popoverAllow = document.querySelector(".popover-option");
 // const popoverMute = document.querySelector(".popover-mute");
 // const notificationValue = document.querySelector("#notificationValue");
