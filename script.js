@@ -1,109 +1,210 @@
-const movies = ["The Lion King", "Avatar", "Frozen", "Interstellar", "Shrek"];
+const hashtags = "photography travel lifestyle nature";
+const hashtagArray = hashtags.split(" ");
+hashtagArray.push("creative");
+console.log("Array:", hashtagArray);
+const removedHashtag = hashtagArray.pop();
+const finalString = hashtagArray.join(", ");
 
-for (const movie of movies) {
-  console.log(movie);
+console.log("Array:", hashtagArray);
+console.log("Removed element:", removedHashtag);
+console.log("Final string:", finalString);
+
+const students = ["Anna", "Mark", "Sophie", "Daniel", "Emma"];
+
+function showStudents() {
+  console.log(students.join(", "));
 }
 
-console.log("");
-
-for (let i = 0; i < movies.length; i++) {
-  console.log(`Movie ${i + 1}: ${movies[i]}`);
+function checkStudent() {
+  const hasAnna = students.includes("Anna");
+  console.log("Is Anna in the directory?", hasAnna);
 }
 
-const ratings = [5, 2, 4, 1, 5, 3, 2, 4, 5];
-
-function analyzeRatings() {
-  let fiveStarCount = 0;
-
-  for (const rating of ratings) {
-    if (rating < 3) {
-      continue;
-    }
-
-    console.log(`Rating: ${rating}`);
-
-    if (rating === 5) {
-      fiveStarCount++;
-    }
-  }
-
-  console.log("");
-  console.log(`Number of 5-star ratings: ${fiveStarCount}`);
+function findStudent() {
+  const markIndex = students.indexOf("Mark");
+  console.log("Mark's index:", markIndex);
 }
 
-analyzeRatings();
-
-const availableMovies = [
-  "Inception",
-  "Titanic",
-  "Interstellar",
-  "Joker",
-  "Gladiator",
-];
-
-let movieToFind = "Joker";
-
-function findMovie() {
-  let message = "Movie not found!";
-
-  for (const movie of availableMovies) {
-    if (movie === movieToFind) {
-      message = "Movie found!";
-      break;
-    }
-  }
-
-  console.log(message);
+function checkStudentCount() {
+  console.log("Total students:", students.length);
 }
 
-findMovie();
+document
+  .getElementById("showStudentsButton")
+  ?.addEventListener("click", showStudents);
+document
+  .getElementById("checkStudentButton")
+  ?.addEventListener("click", checkStudent);
+document
+  .getElementById("findStudentButton")
+  ?.addEventListener("click", findStudent);
+document
+  .getElementById("countStudentsButton")
+  ?.addEventListener("click", checkStudentCount);
 
-movieToFind = "Avatar";
-findMovie();
+const cart = ["Milk", "Bread"];
 
-const buttons = document.querySelectorAll("button");
+const cartList = document.getElementById("cart-list");
+const cartCount = document.getElementById("cart-count");
 
-for (const button of buttons) {
-  button.addEventListener("click", function () {
-    console.log(`${button.textContent} selected!`);
-  });
+function addItem(cartItems, item) {
+  return cartItems.push(item);
 }
 
-let password = "hello@2026";
-const forbiddenCharacters = ["@", "#", "!"];
-
-function checkPassword() {
-  let isValid = true;
-
-  for (const char of password) {
-    for (const forbidden of forbiddenCharacters) {
-      if (char === forbidden) {
-        isValid = false;
-        break;
-      }
-    }
-
-    if (!isValid) {
-      break;
-    }
-  }
-
-  if (isValid) {
-    console.log("Password is valid!");
-  } else {
-    console.log("Password contains forbidden characters!");
-  }
+function removeLastItem(cartItems) {
+  return cartItems.pop();
 }
 
-checkPassword();
-
-const testPasswords = ["hello2026", "my#password", "javascript123", "welcome!"];
-
-for (const testPass of testPasswords) {
-  password = testPass;
-  checkPassword();
+function updateCart() {
+  if (cartList) cartList.textContent = cart.join(", ");
+  if (cartCount) cartCount.textContent = `Items: ${cart.length}`;
 }
 
+document.getElementById("add-apple")?.addEventListener("click", () => {
+  addItem(cart, "Apple");
+  updateCart();
+});
+
+document.getElementById("add-banana")?.addEventListener("click", () => {
+  addItem(cart, "Banana");
+  updateCart();
+});
+
+document.getElementById("remove-item")?.addEventListener("click", () => {
+  removeLastItem(cart);
+  updateCart();
+});
+
+updateCart();
+
+// const movies = ["The Lion King", "Avatar", "Frozen", "Interstellar", "Shrek"];
+
+// for (const movie of movies) {
+//   console.log(movie);
+// }
+
+// console.log("");
+
+// for (let i = 0; i < movies.length; i++) {
+//   console.log(`Movie ${i + 1}: ${movies[i]}`);
+// }
+
+// const ratings = [5, 2, 4, 1, 5, 3, 2, 4, 5];
+
+// function analyzeRatings() {
+//   let fiveStarCount = 0;
+
+//   for (const rating of ratings) {
+//     if (rating < 3) {
+//       continue;
+//     }
+
+//     console.log(`Rating: ${rating}`);
+
+//     if (rating === 5) {
+//       fiveStarCount++;
+//     }
+//   }
+
+//   console.log("");
+//   console.log(`Number of 5-star ratings: ${fiveStarCount}`);
+// }
+
+// analyzeRatings();
+
+// const availableMovies = [
+//   "Inception",
+//   "Titanic",
+//   "Interstellar",
+//   "Joker",
+//   "Gladiator",
+// ];
+
+// let movieToFind = "Joker";
+
+// function findMovie() {
+//   let message = "Movie not found!";
+
+//   for (const movie of availableMovies) {
+//     if (movie === movieToFind) {
+//       message = "Movie found!";
+//       break;
+//     }
+//   }
+
+//   console.log(message);
+// }
+
+// findMovie();
+
+// movieToFind = "Avatar";
+// findMovie();
+
+// const buttons = document.querySelectorAll("button");
+
+// for (const button of buttons) {
+//   button.addEventListener("click", function () {
+//     console.log(`${button.textContent} selected!`);
+//   });
+// }
+
+// let password = "hello@2026";
+// const forbiddenCharacters = ["@", "#", "!"];
+
+// function checkPassword() {
+//   let isValid = true;
+
+//   for (const char of password) {
+//     for (const forbidden of forbiddenCharacters) {
+//       if (char === forbidden) {
+//         isValid = false;
+//         break;
+//       }
+//     }
+
+//     if (!isValid) {
+//       break;
+//     }
+//   }
+
+//   if (isValid) {
+//     console.log("Password is valid!");
+//   } else {
+//     console.log("Password contains forbidden characters!");
+//   }
+// }
+
+// checkPassword();
+
+// const testPasswords = ["hello2026", "my#password", "javascript123", "welcome!"];
+
+// for (const testPass of testPasswords) {
+//   password = testPass;
+//   checkPassword();
+// }
+// let a = 5;
+// let b = a;
+// console.log(`${a} and ${b}`);
+// a = 10;
+// console.log(`${a} and ${b}`);
+// b = 8;
+// console.log(`${a} and ${b}`);
+// let arr = [1, 2, 3];
+// console.log(arr, " arr  let arr = [1, 2, 3];");
+// let copy = arr;
+// console.log(copy, "copy let copy = arr;");
+// copy[1] = 5;
+// console.log(copy, "copy copy[1] = 5; ");
+// console.log(arr, " arr copy[1] = 5; ");
+// arr[2] = 10;
+// console.log(copy, "copy arr[2] = 10; ");
+// console.log(arr, " arr arr[2] = 10; ");
+// copy = [2, 3, 4];
+// console.log(copy, "copy copy = [2, 3, 4]; ");
+// console.log(arr, " arr copy = [2, 3, 4]; ");
+// arr[0] = 0;
+// console.log(copy, "copy copy = [2, 3, 4]; ");
+// console.log(arr, " arr copy = [2, 3, 4]; ");
 // const ratings = [9, 5, 8, 3, 10, 6, 4];
 // let recommendedMovies = 0;
 
