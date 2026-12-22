@@ -160,7 +160,7 @@ addAlternativesBtn.addEventListener("click", function () {
 
 
 
-
+}
 // });   document.createElement("p") ***********
 // showAlternativesBtn.addEventListener("click", function () {
 //   alternativeMealList.textContent = "";
