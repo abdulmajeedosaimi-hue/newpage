@@ -148,7 +148,6 @@ showWeekendBtn.addEventListener("click", function () {
   mealList.textContent = weekendMeals.join(" ");
 });
 
-
 addAlternativesBtn.addEventListener("click", function () {
   const combinedMeals = weeklyMeals.concat(alternativeMeals);
 
@@ -157,10 +156,7 @@ addAlternativesBtn.addEventListener("click", function () {
 
   updateMealList();
   mealMessage.textContent = "Alternative meals were added successfully";
-
-
-
-}
+});
 // });   document.createElement("p") ***********
 // showAlternativesBtn.addEventListener("click", function () {
 //   alternativeMealList.textContent = "";
