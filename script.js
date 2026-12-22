@@ -1,81 +1,81 @@
-const hashtags = "photography travel lifestyle nature";
-const hashtagArray = hashtags.split(" ");
-hashtagArray.push("creative");
-console.log("Array:", hashtagArray);
-const removedHashtag = hashtagArray.pop();
-const finalString = hashtagArray.join(", ");
+// const hashtags = "photography travel lifestyle nature";
+// const hashtagArray = hashtags.split(" ");
+// hashtagArray.push("creative");
+// console.log("Array:", hashtagArray);
+// const removedHashtag = hashtagArray.pop();
+// const finalString = hashtagArray.join(", ");
 
-console.log("Array:", hashtagArray);
-console.log("Removed element:", removedHashtag);
-console.log("Final string:", finalString);
+// console.log("Array:", hashtagArray);
+// console.log("Removed element:", removedHashtag);
+// console.log("Final string:", finalString);
 
-const students = ["Anna", "Mark", "Sophie", "Daniel", "Emma"];
+// const students = ["Anna", "Mark", "Sophie", "Daniel", "Emma"];
 
-function showStudents() {
-  console.log(students.join(", "));
-}
+// function showStudents() {
+//   console.log(students.join(", "));
+// }
 
-function checkStudent() {
-  const hasAnna = students.includes("Anna");
-  console.log("Is Anna in the directory?", hasAnna);
-}
+// function checkStudent() {
+//   const hasAnna = students.includes("Anna");
+//   console.log("Is Anna in the directory?", hasAnna);
+// }
 
-function findStudent() {
-  const markIndex = students.indexOf("Mark");
-  console.log("Mark's index:", markIndex);
-}
+// function findStudent() {
+//   const markIndex = students.indexOf("Mark");
+//   console.log("Mark's index:", markIndex);
+// }
 
-function checkStudentCount() {
-  console.log("Total students:", students.length);
-}
+// function checkStudentCount() {
+//   console.log("Total students:", students.length);
+// }
 
-document
-  .getElementById("showStudentsButton")
-  ?.addEventListener("click", showStudents);
-document
-  .getElementById("checkStudentButton")
-  ?.addEventListener("click", checkStudent);
-document
-  .getElementById("findStudentButton")
-  ?.addEventListener("click", findStudent);
-document
-  .getElementById("countStudentsButton")
-  ?.addEventListener("click", checkStudentCount);
+// document
+//   .getElementById("showStudentsButton")
+//   .addEventListener("click", showStudents);
+// document
+//   .getElementById("checkStudentButton")
+//   .addEventListener("click", checkStudent);
+// document
+//   .getElementById("findStudentButton")
+//   .addEventListener("click", findStudent);
+// document
+//   .getElementById("countStudentsButton")
+//   .addEventListener("click", checkStudentCount);
 
-const cart = ["Milk", "Bread"];
+// const cart = ["Milk", "Bread"];
 
-const cartList = document.getElementById("cart-list");
-const cartCount = document.getElementById("cart-count");
+// const cartList = document.getElementById("cart-list");
+// const cartCount = document.getElementById("cart-count");
 
-function addItem(cartItems, item) {
-  return cartItems.push(item);
-}
+// function addItem(cartItems, item) {
+//   return cartItems.push(item);
+// }
 
-function removeLastItem(cartItems) {
-  return cartItems.pop();
-}
+// function removeLastItem(cartItems) {
+//   return cartItems.pop();
+// }
 
-function updateCart() {
-  if (cartList) cartList.textContent = cart.join(", ");
-  if (cartCount) cartCount.textContent = `Items: ${cart.length}`;
-}
+// function updateCart() {
+//   if (cartList) cartList.textContent = cart.join(", ");
+//   if (cartCount) cartCount.textContent = `Items: ${cart.length}`;
+// }
 
-document.getElementById("add-apple")?.addEventListener("click", () => {
-  addItem(cart, "Apple");
-  updateCart();
-});
+// document.getElementById("add-apple")?.addEventListener("click", () => {
+//   addItem(cart, "Apple");
+//   updateCart();
+// });
 
-document.getElementById("add-banana")?.addEventListener("click", () => {
-  addItem(cart, "Banana");
-  updateCart();
-});
+// document.getElementById("add-banana")?.addEventListener("click", () => {
+//   addItem(cart, "Banana");
+//   updateCart();
+// });
 
-document.getElementById("remove-item")?.addEventListener("click", () => {
-  removeLastItem(cart);
-  updateCart();
-});
+// document.getElementById("remove-item")?.addEventListener("click", () => {
+//   removeLastItem(cart);
+//   updateCart();
+// });
 
-updateCart();
+// updateCart();
 
 // const movies = ["The Lion King", "Avatar", "Frozen", "Interstellar", "Shrek"];
 
