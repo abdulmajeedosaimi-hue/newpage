@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Phone Book</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="phone-book">
+      <h1>My Phone Book</h1>
+
+      <section class="contacts-section">
+        <h2>My Contacts</h2>
+
+        <ul class="contact-list">
+          <li class="contact-item">
+            <div class="contact-info">
+              <h3>John Smith</h3>
+              <p>+1 555 123 4567</p>
+            </div>
+            <div class="contact-actions">
+              <button class="favorite-button">Favorite</button>
+              <button class="remove-button">Remove</button>
+            </div>
+          </li>
+
+          <li class="contact-item">
+            <div class="contact-info">
+              <h3>Emily Johnson</h3>
+              <p>+1 555 987 6543</p>
+            </div>
+            <div class="contact-actions">
+              <button class="favorite-button">Favorite</button>
+              <button class="remove-button">Remove</button>
+            </div>
+          </li>
+
+          <li class="contact-item">
+            <div class="contact-info">
+              <h3>Michael Brown</h3>
+              <p>+1 555 456 7890</p>
+            </div>
+            <div class="contact-actions">
+              <button class="favorite-button">Favorite</button>
+              <button class="remove-button">Remove</button>
+            </div>
+          </li>
+        </ul>
+
+        <p class="contact-count">Total contacts: 3</p>
+      </section>
+
+      <section class="add-section">
+        <h2>Add a New Contact</h2>
+
+        <input id="name-input" type="text" placeholder="Enter contact name" />
+
+        <input id="phone-input" type="text" placeholder="Enter phone number" />
+
+        <button id="add-button">Add Contact</button>
+      </section>
+
+      <section class="favorites-section">
+        <h2>Favorite Contacts</h2>
+
+        <ul class="favorite-list">
+          <li>Sarah Wilson — +1 555 222 3333</li>
+        </ul>
+
+        <button id="clear-favorites">Clear Favorites</button>
+      </section>
+    </main>
+
+    <script src="sample.js"></script>
+  </body>
+</html>

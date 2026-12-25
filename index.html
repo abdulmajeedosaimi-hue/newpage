@@ -13,414 +13,397 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Interactive DOM Guide</title>
+        <style>
+          :root {
+            --bg: #f4f6f9;
+            --card: #ffffff;
+            --primary: #2563eb;
+            --danger: #dc2626;
+            --success: #16a34a;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+          }
 
-    <!-- <main class="workspace">
-      <div class="left-column">
-        <section class="card menu-card" aria-label="Account Navigation">
-          <div class="profile-summary">
-            <div class="avatar-wrap">
-              <img
-                src="avatar.jpg"
-                alt="Profile avatar"
-                class="avatar avatar--sm"
-                id="menuAvatar"
-              />
+          body {
+            font-family:
+              system-ui,
+              -apple-system,
+              sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 24px;
+            line-height: 1.5;
+          }
+
+          .wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            gap: 24px;
+          }
+
+          section {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+          }
+
+          h1,
+          h2 {
+            margin-top: 0;
+          }
+
+          .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0;
+          }
+
+          button {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+          }
+
+          button.danger {
+            background: var(--danger);
+          }
+          button.success {
+            background: var(--success);
+          }
+          button:hover {
+            opacity: 0.9;
+          }
+
+          .explain-box {
+            background: #eff6ff;
+            border-left: 4px solid var(--primary);
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 12px;
+            font-size: 14px;
+          }
+
+          .demo-area {
+            border: 1px dashed var(--muted);
+            padding: 12px;
+            border-radius: 8px;
+            background: #fafafa;
+          }
+
+          .highlight {
+            background: #fef08a;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 4px;
+          }
+
+          .lists-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+          }
+
+          input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+            font-family: monospace;
+          }
+
+          code {
+            background: #e2e8f0;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-size: 13px;
+          }
+        </style>
+      </head>
+      <body>
+        <div class="wrapper">
+          <header>
+            <h1>Self-Explaining DOM Interactive Guide</h1>
+            <p>
+              Click any button below to run a live DOM operation and read an
+              automatic explanation of what the browser executes.
+            </p>
+          </header>
+
+          <!-- 1. DOM NAVIGATION -->
+          <section id="sec-nav">
+            <h2>1. DOM Navigation (Tree)</h2>
+            <div class="demo-area">
+              <ul id="nav-list">
+                <li>First item</li>
+                <li>Second item</li>
+                <li>Third item</li>
+              </ul>
             </div>
-            <div class="profile-identity">
-              <p class="profile-name" id="menuName">Your name</p>
-              <p class="profile-email" id="menuEmail">yourname@gmail.com</p>
+            <div class="controls">
+              <button onclick="demoNav('first')">firstElementChild</button>
+              <button onclick="demoNav('last')">lastElementChild</button>
+              <button onclick="demoNav('children')">children</button>
+              <button onclick="demoNav('sibling')">nextElementSibling</button>
+              <button onclick="demoNav('parent')">parentNode</button>
             </div>
-          </div>
+            <div id="nav-explain" class="explain-box">
+              Click a navigation property to inspect how JavaScript traverses
+              the DOM tree.
+            </div>
+          </section>
 
-          <hr class="divider" />
-
-          <ul class="menu-list">
-            <li class="menu-item">
-              <button
-                type="button"
-                class="menu-btn is-active"
-                data-nav="profile"
-              >
-                <span class="menu-btn-left">
-                  <svg
-                    class="menu-icon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.75"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                    <circle cx="12" cy="7" r="4" />
-                  </svg>
-                  <span>My Profile</span>
-                </span>
-                <svg
-                  class="menu-chevron"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.75"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <polyline points="9 18 15 12 9 6" />
-                </svg>
-              </button>
-            </li>
-
-            <li class="menu-item">
-              <button type="button" class="menu-btn" data-nav="settings">
-                <span class="menu-btn-left">
-                  <svg
-                    class="menu-icon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.75"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <circle cx="12" cy="12" r="3" />
-                    <path
-                      d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
-                    />
-                  </svg>
-                  <span>Settings</span>
-                </span>
-                <svg
-                  class="menu-chevron"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.75"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <polyline points="9 18 15 12 9 6" />
-                </svg>
-              </button>
-            </li>
-
-            <li class="menu-item">
-              <button
-                type="button"
-                class="menu-btn"
-                id="notificationToggle"
-                aria-haspopup="true"
-                aria-expanded="true"
-              >
-                <span class="menu-btn-left">
-                  <svg
-                    class="menu-icon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.75"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-                  </svg>
-                  <span>Notification</span>
-                </span>
-                <span class="menu-value" id="notificationValue">Allow</span>
-              </button>
-
-             Floating Allow / Mute Popover -->
-              <div class="popover-menu" id="notificationPopover" role="menu">
-                <button
-                  type="button"
-                  class="popover-option is-selected"
-                  data-notify="Allow"
-                  role="menuitem"
-                >
-                  Allow
-                </button>
-                <button
-                  type="button"
-                  class="popover-mute is-mute"
-                  data-notify="Mute"
-                  role="menuitem"
-                >
-                  Mute
-                </button>
+          <!-- 2. CREATING, ADDING, MOVING & REMOVING -->
+          <section id="sec-crud">
+            <h2>2. Creating, Adding, Moving &amp; Removing Elements</h2>
+            <div class="demo-area lists-grid">
+              <div>
+                <strong>First List</strong>
+                <ul id="first-list">
+                  <li>Apple</li>
+                  <li>Banana</li>
+                </ul>
               </div>
-            </li>
-
-            <li class="menu-item">
-              <button type="button" class="menu-btn" id="logoutBtn">
-                <span class="menu-btn-left">
-                  <svg
-                    class="menu-icon"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.75"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                    <polyline points="16 17 21 12 16 7" />
-                    <line x1="21" y1="12" x2="9" y2="12" />
-                  </svg>
-                  <span>Log Out</span>
-                </span>
-              </button>
-            </li>
-          </ul>
-        </section>
-
-        <!-- Settings Card -->
-        <section
-          class="card settings-card"
-          id="settingsCard"
-          aria-label="Settings"
-        >
-          <div class="card-header">
-            <h2 class="card-title">Settings</h2>
-            <button
-              type="button"
-              class="icon-close-btn"
-              aria-label="Close settings"
-            >
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
-            </button>
-          </div>
-
-          <hr class="divider" />
-
-          <div class="setting-row">
-            <p class="setting-label" for="themeSelect">Theme</p>
-            <div class="select-wrap">
-              <div class="popover-menu-theme">
-                <button class="btn-light is-selected">Light</button>
-                <button class="btn-dark">Dark</button>
+              <div>
+                <strong>Second List</strong>
+                <ul id="second-list">
+                  <li>Orange</li>
+                </ul>
               </div>
-              <button class="theme-btn">
-                <span> Light</span>
-                <svg
-                  class="select-chevron"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <polyline points="6 9 12 15 18 9" />
-                </svg>
+            </div>
+            <div class="controls">
+              <button onclick="demoAdd('append')">
+                createElement + append()
+              </button>
+              <button onclick="demoAdd('prepend')">
+                createElement + prepend()
+              </button>
+              <button onclick="demoMove()">
+                Move First Item to Second List
+              </button>
+              <button class="danger" onclick="demoRemove()">
+                remove() Last Item
               </button>
             </div>
-          </div>
+            <div id="crud-explain" class="explain-box">
+              Click a button to create, move, or remove DOM nodes. Note that
+              moving an existing node relocates it instead of duplicating it.
+            </div>
+          </section>
 
-          <div class="setting-row">
-            <p class="setting-label" for="themeSelect">Language</p>
-            <!-- <div class="popover-menu-lang is-open">
-              <button class="btn-eng is-selected">Eng</button>
-              <button class="btn-esp">Esp</button>
-              <button class="btn-fra">Fra</button>
-            </div> -->
-            <button class="lang-btn">
-              <span> Eng</span>
-              <svg
-                class="select-chevron"
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
+          <!-- 3. innerHTML & insertAdjacentHTML -->
+          <section id="sec-html">
+            <h2>3. innerHTML, Templating &amp; insertAdjacentHTML()</h2>
+            <div class="demo-area">
+              <div
+                id="html-container"
+                style="
+                  border: 1px solid #cbd5e1;
+                  padding: 10px;
+                  background: #fff;
+                "
               >
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
-            </button>
-          </div>
-        </section>
-      </div>
-
-      <!-- Right Column: Edit Profile Form -->
-      <section class="card profile-form-card" aria-label="Edit Profile">
-        <div class="card-header">
-          <div class="profile-summary">
-            <div class="avatar-wrap">
-              <img
-                src="avatar.jpg"
-                alt="Profile avatar"
-                class="avatar avatar--lg"
-                id="formAvatar"
-              />
-              <button
-                type="button"
-                class="avatar-edit-btn"
-                id="avatarEditBtn"
-                aria-label="Change profile photo"
-                title="Change profile photo"
-              >
-                <svg
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M12 20h9" />
-                  <path
-                    d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"
-                  />
-                </svg>
+                <p>Existing paragraph</p>
+              </div>
+            </div>
+            <div class="controls">
+              <button onclick="demoRead()">
+                Compare innerHTML vs textContent
               </button>
-              <input type="file" id="avatarInput" accept="image/*" hidden />
+              <button onclick="demoTemplate()">
+                Template Array via innerHTML
+              </button>
+              <button onclick="demoAdjacent('beforebegin')">beforebegin</button>
+              <button onclick="demoAdjacent('afterbegin')">afterbegin</button>
+              <button onclick="demoAdjacent('beforeend')">beforeend</button>
+              <button onclick="demoAdjacent('afterend')">afterend</button>
+              <button class="danger" onclick="demoClear()">
+                Clear (innerHTML = "")
+              </button>
             </div>
-
-            <div class="profile-identity">
-              <h1 class="profile-name" id="formHeaderName">Your name</h1>
-              <p class="profile-email" id="formHeaderEmail">
-                yourname@gmail.com
-              </p>
+            <div id="html-explain" class="explain-box">
+              Test how <code>innerHTML</code> replaces content while
+              <code>insertAdjacentHTML()</code> inserts markup without
+              re-serializing existing children.
             </div>
-          </div>
+          </section>
 
-          <button
-            type="button"
-            class="icon-close-btn"
-            aria-label="Close profile"
-          >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-          </button>
+          <!-- 4. SECURITY: XSS & SAFE INPUT -->
+          <section id="sec-xss">
+            <h2>4. Security: XSS &amp; Safe Input Handling</h2>
+            <input
+              id="user-input"
+              type="text"
+              value='<img src="invalid-image" onerror="alert(&#39;XSS&#39;)">'
+            />
+            <div class="controls">
+              <button class="success" onclick="demoSafeInput()">
+                Insert Safely (textContent)
+              </button>
+              <button class="danger" onclick="demoUnsafeExplanation()">
+                Explain Unsafe innerHTML Risk
+              </button>
+            </div>
+            <div class="demo-area">
+              <strong>Safe Output List:</strong>
+              <ul id="safe-list"></ul>
+            </div>
+            <div id="xss-explain" class="explain-box">
+              The input box contains an XSS payload. Click a button to see how
+              <code>textContent</code> neutralizes untrusted input.
+            </div>
+          </section>
         </div>
 
-        <hr class="divider" />
+        <script>
+          // --- SECTION 1: DOM NAVIGATION ---
+          const navList = document.getElementById("nav-list");
+          const navExplain = document.getElementById("nav-explain");
 
-        <form id="profileForm" class="form-fields">
-          <div class="form-row">
-            <label class="form-label" for="nameInput">Name</label>
-            <input
-              type="text"
-              id="nameInput"
-              name="name"
-              class="form-input"
-              value="your name"
-              placeholder="Your name"
-            />
-          </div>
+          function clearHighlights() {
+            document
+              .querySelectorAll(".highlight")
+              .forEach((el) => el.classList.remove("highlight"));
+          }
 
-          <div class="form-row">
-            <label class="form-label" for="emailInput">Email account</label>
-            <input
-              type="email"
-              id="emailInput"
-              name="email"
-              class="form-input"
-              value="yourname@gmail.com"
-              placeholder="yourname@gmail.com"
-            />
-          </div>
+          function demoNav(type) {
+            clearHighlights();
+            if (type === "first") {
+              const el = navList.firstElementChild;
+              el.classList.add("highlight");
+              navExplain.textContent = `list.firstElementChild selected "${el.textContent}". It skips text nodes and returns the first HTML child element.`;
+            } else if (type === "last") {
+              const el = navList.lastElementChild;
+              el.classList.add("highlight");
+              navExplain.textContent = `list.lastElementChild selected "${el.textContent}". It returns the final HTML child element inside the list.`;
+            } else if (type === "children") {
+              Array.from(navList.children).forEach((el) =>
+                el.classList.add("highlight"),
+              );
+              navExplain.textContent = `list.children returned an HTMLCollection of ${navList.children.length} element nodes (all <li> tags).`;
+            } else if (type === "sibling") {
+              const el = navList.firstElementChild.nextElementSibling;
+              el.classList.add("highlight");
+              navExplain.textContent = `firstElementChild.nextElementSibling selected "${el.textContent}", the element immediately following the first item.`;
+            } else if (type === "parent") {
+              navList.parentNode.classList.add("highlight");
+              navExplain.textContent = `list.parentNode selected the parent <${navList.parentNode.tagName.toLowerCase()}> container wrapping the list.`;
+            }
+          }
 
-          <div class="form-row">
-            <label class="form-label" for="mobileInput">Mobile number</label>
-            <input
-              type="tel"
-              id="mobileInput"
-              name="mobile"
-              class="form-input"
-              placeholder="Add number"
-            />
-          </div>
+          // --- SECTION 2: CREATING, ADDING, MOVING & REMOVING ---
+          const firstList = document.getElementById("first-list");
+          const secondList = document.getElementById("second-list");
+          const crudExplain = document.getElementById("crud-explain");
+          let itemCount = 1;
 
-          <div class="form-row">
-            <label class="form-label" for="locationInput">Location</label>
-            <input
-              type="text"
-              id="locationInput"
-              name="location"
-              class="form-input"
-              value="USA"
-              placeholder="Add location"
-            />
-          </div>
+          function demoAdd(method) {
+            const li = document.createElement("li");
+            li.textContent = `New Fruit #${itemCount++}`;
+            if (method === "append") {
+              firstList.append(li);
+              crudExplain.textContent = `document.createElement("li") created the node in memory, and firstList.append(li) inserted it after all existing children.`;
+            } else {
+              firstList.prepend(li);
+              crudExplain.textContent = `document.createElement("li") created the node in memory, and firstList.prepend(li) inserted it before all existing children.`;
+            }
+          }
 
-          <div class="form-actions">
-            <button type="submit" class="btn-primary">Save Change</button>
-            <span
-              class="save-status"
-              id="saveStatus"
-              role="status"
-              aria-live="polite"
-            >
-              Changes saved
-            </span>
-          </div>
-        </form>
-      </section>
-      <section>
-        <h1>Student Directory</h1>
+          function demoMove() {
+            const firstItem = firstList.firstElementChild;
+            if (!firstItem) {
+              crudExplain.textContent =
+                "First List is empty. Add an item before moving.";
+              return;
+            }
+            secondList.append(firstItem);
+            crudExplain.textContent = `secondList.append(firstItem) moved "${firstItem.textContent}" to Second List. One DOM element cannot exist in two places at the same time.`;
+          }
 
-        <button id="showStudentsButton">Show students</button>
-        <button id="checkStudentButton">Check Anna</button>
-        <button id="findStudentButton ">Find Mark</button>
+          function demoRemove() {
+            const target =
+              secondList.lastElementChild || firstList.lastElementChild;
+            if (!target) {
+              crudExplain.textContent = "No items remain to remove.";
+              return;
+            }
+            const label = target.textContent;
+            target.remove();
+            crudExplain.textContent = `target.remove() permanently deleted "${label}" from the DOM tree.`;
+          }
 
-        <script src="script.js"></script>
-      </section>
-      <section>
-        <h2>Shopping Cart</h2>
-        <p id="cart-list"></p>
-        <p id="cart-count"></p>
+          // --- SECTION 3: innerHTML & insertAdjacentHTML ---
+          const htmlContainer = document.getElementById("html-container");
+          const htmlExplain = document.getElementById("html-explain");
 
-        <button id="add-apple">Add Apple</button>
-        <button id="add-banana">Add Banana</button>
-        <button id="remove-item">Remove Last Item</button>
-      </section>
-    </main>
-    <footer>
-      <h1>Choose a movie category</h1>
+          function demoRead() {
+            htmlExplain.textContent = `innerHTML returns markup with tags: ${htmlContainer.innerHTML.trim()} | textContent returns plain text only: "${htmlContainer.textContent.trim()}"`;
+          }
 
-      <button>Action</button>
-      <button>Comedy</button>
-      <button>Drama</button>
-      <button>Animation</button>
-    </footer> 
+          function demoTemplate() {
+            const products = ["Laptop", "Smartphone", "Tablet"];
+            let markup = "<ul>";
+            for (const product of products) {
+              markup += `<li>${product}</li>`;
+            }
+            markup += "</ul>";
+            htmlContainer.innerHTML = markup;
+            htmlExplain.textContent =
+              "Templating built one HTML string from the products array and replaced the container content in a single innerHTML assignment.";
+          }
+
+          function demoAdjacent(position) {
+            htmlContainer.insertAdjacentHTML(
+              position,
+              `<span style="color:#2563eb; display:block;">[${position}] inserted</span>`,
+            );
+            htmlExplain.textContent = `insertAdjacentHTML("${position}", ...) placed new HTML relative to the container without re-serializing existing child nodes.`;
+          }
+
+          function demoClear() {
+            htmlContainer.innerHTML = "";
+            htmlExplain.textContent =
+              'Assigning an empty string (container.innerHTML = "") cleared all child elements inside the container.';
+          }
+
+          // --- SECTION 4: SECURITY & XSS ---
+          const userInput = document.getElementById("user-input");
+          const safeList = document.getElementById("safe-list");
+          const xssExplain = document.getElementById("xss-explain");
+
+          function demoSafeInput() {
+            const value = userInput.value;
+            const li = document.createElement("li");
+            li.textContent = value;
+            safeList.append(li);
+            xssExplain.textContent =
+              "The script read .value, created an <li> element, assigned li.textContent, and appended it. The browser rendered the payload as harmless plain text.";
+          }
+
+          function demoUnsafeExplanation() {
+            xssExplain.textContent =
+              "Unsafe behavior blocked for safety: inserting this string into innerHTML forces the browser to parse the <img> tag, fail to load the image, and execute the onerror JavaScript handler (XSS).";
+          }
+        </script>
+      </body>
+    </html>
     <script defer src="script.js"></script>
   </body>
 </html>
